@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/"
+             xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+             xmlns:kie="http://www.drools.org/kie/dmn/1.2"
+             expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/"
+             typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/"
+             namespace="https://kie.org/dmn/_7F52E658-CE02-43E8-927D-76818BFB1091"
+             id="_3DABCCCA-5624-40A7-9E78-15595B6013C7"
+             name="DMN_44A7ACE5-DC2E-43A0-9ECB-2FD11817AD28">
+             
+  <itemDefinition id="_4796C5DA-14DC-4501-9E34-C0D5A3A4B1D6" name="PatientContext" isCollection="false">
+    <itemComponent id="_A5D26D2F-DDD9-48D0-9F22-4A84ACE2501E" name="age" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  
+  <itemDefinition id="_097ED38E-9D87-4BCB-A322-C018A7572D23" name="painSeverity" isCollection="false">
+    <typeRef>string</typeRef>
+    <allowedValues id="_59465203-7B86-4E1B-A705-76DFD3CE2B1A">
+      <text>"LOW", "MODERATE", "HIGH"</text>
+    </allowedValues>
+  </itemDefinition>
+  
+  <itemDefinition id="_10AF9CEE-72D9-4F92-B66C-1122BA1D625C" name="NeuropathicAdvice" isCollection="false">
+    <description>An advice based on a dn4 questionnaire result and some information about the patient context</description>
+    <itemComponent id="_1E7915E8-0808-4702-8D98-BBC16E29BB2A" name="isNeuropathic" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_F0112DB3-9566-427C-8A36-FC3EFF9C9799" name="consultFunctionalAssessment" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_803B5C10-34D9-459E-8A66-806D40A0778C" name="severity" isCollection="false">
+      <typeRef>painSeverity</typeRef>
+    </itemComponent>
+    <itemComponent id="_9E58727A-0378-4F19-A893-18121C0F19AF" name="followUp" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_8A92AF40-80D2-4FD3-9CB0-66B4AABCDF7D" name="drugRecommendations" isCollection="true">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_196AAE6D-BAF8-477F-B51D-B91C80E801E4" name="warnings" isCollection="true">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  
+  <itemDefinition id="_3CB15A4F-60E2-45FD-BA6B-4FF70D61C978" name="DN4" isCollection="false">
+    <description>result of a dn4 questionnaire</description>
+    <itemComponent id="_736F44EC-DD25-4679-AFC7-D9EE9B665347" name="score" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_5C95262A-AD96-41BB-8EF1-61E508F22246" name="brushingPain" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_62F68EB0-3D26-4102-BB6A-0498A0459EE1" name="prickHypoesthesia" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_04656E0C-EA3B-4AA2-9239-B475DEE9260B" name="touchHypoesthesia" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_FDB54B80-359D-441B-A95F-FD6D792DF47B" name="itching" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_4D71B4A1-D3AB-47D6-97A4-EB0F9A776557" name="numbness" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_DC2D9CD0-BA46-4552-BD3C-5375A410D832" name="pinsAndNeedles" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_6DAD6D3F-8121-4E17-AECF-FB42F45DC765" name="tingling" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_12074334-1BD2-4BCB-BA23-29F2AA34E2F6" name="electricShock" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_418A3D04-5AD1-4ABB-90F3-368DD183C868" name="painfulCold" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_C6FDEDE1-009D-4ED6-B28F-825ED459EB59" name="burningPain" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+  </itemDefinition>
+</definitions>
+

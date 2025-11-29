@@ -1,0 +1,181 @@
+package us.dit.hsa.kogito.dn4ds;
+
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
+import org.junit.jupiter.api.BeforeEach; // Importante: JUnit 5
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort; // Para capturar el puerto aleatorio
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.*;
+
+// CAMBIO 1: Usamos RANDOM_PORT en lugar de DEFINED_PORT
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+public class Dn4DecisionTest {
+
+    // CAMBIO 2: Spring nos inyecta aquí el puerto libre que haya elegido
+    @LocalServerPort
+    int randomPort;
+
+    // CAMBIO 3: Configuramos RestAssured antes de cada test con el puerto real
+    @BeforeEach
+    public void setUp() {
+        RestAssured.port = randomPort;
+        RestAssured.baseURI = "http://localhost";
+    }
+
+    @Test
+    public void testNoNeuropathicPain() {
+        given()
+                .contentType(ContentType.JSON)
+                .body("{\n" +
+                        "  \"DN4\": {\n" +
+                        "    \"score\": 2,\n" +
+                        "    \"burningPain\": false,\n" +
+                        "    \"painfulCold\": false,\n" +
+                        "    \"electricShock\": false,\n" +
+                        "    \"tingling\": false,\n" +
+                        "    \"pinsAndNeedles\": false,\n" + // Ojo: En tu DMN se llama pinsAndNeedles, revisa si en tu
+                                                             // JSON anterior era pinsPrickling
+                        "    \"numbness\": false,\n" +
+                        "    \"itching\": false,\n" +
+                        "    \"touchHypoesthesia\": false,\n" +
+                        "    \"prickHypoesthesia\": false,\n" +
+                        "    \"brushingPain\": false\n" +
+                        "  },\n" +
+                        "  \"PatientContext\": {\n" +
+                        "    \"age\": 45\n" +
+                        "  }\n" +
+                        "}")
+                .when()
+                .post("/Dn4Decision") // Asegúrate de que este endpoint coincide con el nombre de tu DMN
+                .then()
+                .statusCode(200)
+                .body("IsNeuropathic", equalTo(false))
+                .body("NeuropathicAdvice.followUp", notNullValue())
+                .body("NeuropathicAdvice.severity", equalTo("LOW")); // Cuidado con la mayúscula/minúscula (Severity vs
+                                                                     // severity)
+    }
+
+    @Test
+    public void testBorderlineNeuropathicPain() {
+        given()
+                .contentType(ContentType.JSON)
+                .body("{\n" +
+                        "  \"DN4\": {\n" +
+                        "    \"score\": 3,\n" +
+                        "    \"burningPain\": true,\n" +
+                        "    \"painfulCold\": false,\n" +
+                        "    \"electricShock\": false,\n" +
+                        "    \"tingling\": true,\n" +
+                        "    \"pinsAndNeedles\": true,\n" +
+                        "    \"numbness\": false,\n" +
+                        "    \"itching\": false,\n" +
+                        "    \"touchHypoesthesia\": false,\n" +
+                        "    \"prickHypoesthesia\": false,\n" +
+                        "    \"brushingPain\": false\n" +
+                        "  },\n" +
+                        "  \"PatientContext\": {\n" +
+                        "    \"age\": 50\n" +
+                        "  }\n" +
+                        "}")
+                .when()
+                .post("/Dn4Decision")
+                .then()
+                .statusCode(200)
+                .body("IsNeuropathic", equalTo(false))
+                .body("NeuropathicAdvice.severity", equalTo("LOW"));
+    }
+
+    @Test
+    public void testNeuropathicPainYoungPatient() {
+        given()
+                .contentType(ContentType.JSON)
+                .body("{\n" +
+                        "  \"DN4\": {\n" +
+                        "    \"score\": 5,\n" +
+                        "    \"burningPain\": true,\n" +
+                        "    \"painfulCold\": true,\n" +
+                        "    \"electricShock\": false,\n" +
+                        "    \"tingling\": true,\n" +
+                        "    \"pinsAndNeedles\": true,\n" +
+                        "    \"numbness\": true,\n" +
+                        "    \"itching\": false,\n" +
+                        "    \"touchHypoesthesia\": false,\n" +
+                        "    \"prickHypoesthesia\": false,\n" +
+                        "    \"brushingPain\": false\n" +
+                        "  },\n" +
+                        "  \"PatientContext\": {\n" +
+                        "    \"age\": 45\n" +
+                        "  }\n" +
+                        "}")
+                .when()
+                .post("/Dn4Decision")
+                .then()
+                .statusCode(200)
+                .body("IsNeuropathic", equalTo(true))
+                .body("NeuropathicAdvice.isNeuropathic", notNullValue())
+                .body("NeuropathicAdvice.severity", notNullValue());
+    }
+
+    @Test
+    public void testNeuropathicPainElderlyPatient() {
+        given()
+                .contentType(ContentType.JSON)
+                .body("{\n" +
+                        "  \"DN4\": {\n" +
+                        "    \"score\": 6,\n" +
+                        "    \"burningPain\": true,\n" +
+                        "    \"painfulCold\": false,\n" +
+                        "    \"electricShock\": true,\n" +
+                        "    \"tingling\": true,\n" +
+                        "    \"pinsAndNeedles\": true,\n" +
+                        "    \"numbness\": true,\n" +
+                        "    \"itching\": true,\n" +
+                        "    \"touchHypoesthesia\": false,\n" +
+                        "    \"prickHypoesthesia\": false,\n" +
+                        "    \"brushingPain\": false\n" +
+                        "  },\n" +
+                        "  \"PatientContext\": {\n" +
+                        "    \"age\": 70\n" +
+                        "  }\n" +
+                        "}")
+                .when()
+                .post("/Dn4Decision")
+                .then()
+                .statusCode(200)
+                .body("IsNeuropathic", equalTo(true))
+                .body("NeuropathicAdvice.isNeuropathic", notNullValue());
+    }
+
+    @Test
+    public void testHighScoreNeuropathicPain() {
+        given()
+                .contentType(ContentType.JSON)
+                .body("{\n" +
+                        "  \"DN4\": {\n" +
+                        "    \"score\": 8,\n" +
+                        "    \"burningPain\": true,\n" +
+                        "    \"painfulCold\": true,\n" +
+                        "    \"electricShock\": true,\n" +
+                        "    \"tingling\": true,\n" +
+                        "    \"pinsAndNeedles\": true,\n" +
+                        "    \"numbness\": true,\n" +
+                        "    \"itching\": true,\n" +
+                        "    \"touchHypoesthesia\": true,\n" +
+                        "    \"prickHypoesthesia\": false,\n" +
+                        "    \"brushingPain\": false\n" +
+                        "  },\n" +
+                        "  \"PatientContext\": {\n" +
+                        "    \"age\": 55\n" +
+                        "  }\n" +
+                        "}")
+                .when()
+                .post("/Dn4Decision")
+                .then()
+                .statusCode(200)
+                .body("IsNeuropathic", equalTo(true))
+                .body("NeuropathicAdvice.isNeuropathic", notNullValue());
+    }
+}

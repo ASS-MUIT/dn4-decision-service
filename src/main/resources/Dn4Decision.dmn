@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="http://www.omg.org/spec/DMN/20180521/MODEL/"
+             xmlns:dmndi="http://www.omg.org/spec/DMN/20180521/DMNDI/"
+             xmlns:feel="http://www.omg.org/spec/DMN/20180521/FEEL/"  
+                      
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+             xmlns:kie="http://www.drools.org/kie/dmn/1.2"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xmlns:included0="https://kie.org/dmn/_7F52E658-CE02-43E8-927D-76818BFB1091"
+             expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/"
+             typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/"
+             namespace="https://kie.org/dmn/_D612241F-D37E-4464-B919-27AA81388EF8"
+             id="_6D2B66EC-FC1B-4553-AE80-35542E956F69"
+             name="Dn4Decision">
+
+  <description>Generate a decision from Dn4 results and patient data</description>
+  
+  <import id="_59AC47F0-3027-4258-B07D-F50E02EF9307" 
+          name="types" 
+          importType="http://www.omg.org/spec/DMN/20180521/MODEL/" 
+          namespace="https://kie.org/dmn/_7F52E658-CE02-43E8-927D-76818BFB1091" 
+          locationURI="./datatypes.dmn" />
+          
+  <itemDefinition id="_E0F0518D-15CD-4336-9BB0-864EBBBE5CCC" name="IsNeuropathic" isCollection="false">
+    <typeRef>boolean</typeRef>
+  </itemDefinition>
+  
+  <inputData name="DN4" id="_FFE25794-C1EC-4DD0-9854-1AA9B576BD9A">
+    <description>The result of a dn4 questionnaire</description>
+    <variable name="DN4" id="_202530D7-6595-48B2-B96D-2E9277CA00F4" typeRef="types.DN4" />
+  </inputData>
+  
+  <decision name="IsNeuropathic" id="_EFEAEE2B-2923-4CA5-85C8-C74C7AAD579C">
+    <description></description>
+    <question>Is the pain a neuropaticPain?</question>
+    <variable id="_5C113B16-EE41-45DE-9FD8-F1645A48D02C" typeRef="boolean" name="IsNeuropathic" />
+    <informationRequirement id="_099DCE07-86FD-404D-B327-19026C3587DB">
+      <requiredDecision href="#_8A21FCBE-E475-4861-8139-0ED185F09432" />
+    </informationRequirement>
+    <decisionTable id="_620F9DC3-F7E0-43D7-BBE9-F85C1AB74968" typeRef="boolean" hitPolicy="UNIQUE" label="IsNeuropathic">
+      <input id="_1B4FF238-6E93-4A4F-B830-4F300A5BBF71">
+        <inputExpression id="_4B8DB4AF-9908-4219-84CE-5811160BFAA1" typeRef="number" expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/">
+          <text>ScoreCalc</text>
+        </inputExpression>
+      </input>
+      <output id="_2779552F-2889-4DF9-96FD-C36C0BF94662" />
+      <annotation name="Annotations" />
+      <rule id="_33A10977-2901-43AF-9EEC-01406FA64113">
+        <inputEntry id="_0BB5973E-6EAF-4A6B-8814-5FE3B2F31272">
+          <text>&lt;4</text>
+        </inputEntry>
+        <outputEntry id="_6522E387-D429-4981-9078-0872A76B1F1E">
+          <text>false</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>//it is not a neuropathic pain</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_029404B6-969D-4A36-AE7D-42FB0A398A1A">
+        <inputEntry id="_72F8451C-0F8E-4429-BC21-EEDC9BAC204D">
+          <text>&gt;=4</text>
+        </inputEntry>
+        <outputEntry id="_5673F6AF-347B-4EB1-9997-4FA63D1CB13E">
+          <text>true</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>//it is a neuropathic pain</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  
+  <inputData name="PatientContext" id="_41DB2540-9728-498D-B80F-5F6557D6DDFA">
+    <variable name="PatientContext" id="_9C5FFCCB-AA65-449E-B87F-CB5A6B430174" typeRef="types.PatientContext" />
+  </inputData>
+  
+  <decision name="NeuropathicAdvice" id="_954D409B-997A-4513-9147-BCC5BA185C43">
+    <variable name="NeuropathicAdvice" id="_62258566-BA7F-4D49-924D-3CEE8746D3E9" typeRef="types.NeuropathicAdvice" />
+    <informationRequirement id="_3DB9E24F-E136-4EE0-998A-2C46E58F247E">
+      <requiredInput href="#_41DB2540-9728-498D-B80F-5F6557D6DDFA" />
+    </informationRequirement>
+    <informationRequirement id="_751E1042-F5D6-4EB7-BDDB-85545EE27DFB">
+      <requiredDecision href="#_EFEAEE2B-2923-4CA5-85C8-C74C7AAD579C" />
+    </informationRequirement>
+    <informationRequirement id="_D9578675-7E77-4089-BF21-32A40A052666">
+      <requiredInput href="#_FFE25794-C1EC-4DD0-9854-1AA9B576BD9A" />
+    </informationRequirement>
+    <informationRequirement id="_1A1AC79B-A0A9-4ADE-BE58-1FA424BCC08F">
+      <requiredDecision href="#_8A21FCBE-E475-4861-8139-0ED185F09432" />
+    </informationRequirement>
+    <decisionTable id="_3356DEF3-5290-4F39-9D45-1A8722E27B13" typeRef="types.NeuropathicAdvice" hitPolicy="UNIQUE" label="NeuropathicAdvice">
+      <input id="_A329A035-EF35-47A7-A7E1-578CBFFF32D4">
+        <inputExpression id="_6FE52940-1F60-4F13-BD0D-65FD4C9758B9" typeRef="number" expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/">
+          <text>PatientContext.age</text>
+        </inputExpression>
+      </input>
+      <input id="_67048060-F200-4AFE-A0EB-40B93A691534">
+        <inputExpression id="_3DEDD79D-01B3-4DA3-BEE9-D98BEB8F1244" typeRef="number" expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/">
+          <text>ScoreCalc</text>
+        </inputExpression>
+      </input>
+      <input id="_AD4F85FE-40CA-42CA-A856-22AD1880B62D">
+        <inputExpression id="_9413E3D8-E627-46EE-AE54-6988CC5C4DEE" typeRef="boolean" expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/">
+          <text>IsNeuropathic</text>
+        </inputExpression>
+      </input>
+      <output id="_0AAFFD61-1356-456B-96FF-0604517FFB0B" name="severity" typeRef="string"/>
+      <output id="_51F6888F-2D98-44D2-A53D-2BAFC85DE5AC" name="followUp" typeRef="string"/>
+      <output id="_A4CE5D05-2B0D-49D0-BB92-AB7968B6326E" name="isNeuropathic" typeRef="boolean"/>
+      <annotation name="Annotations" />
+      <rule id="_90A9FAA7-6853-4E0E-BCDE-DE7196454B4C">
+        <inputEntry id="_B451A7D1-2BB9-4F43-A65B-23AE4CA68B9C">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_BC52B424-E242-450C-8ED5-2F7506E47412">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_38E3B916-D708-43DF-BE1D-366895611F78">
+          <text>false</text>
+        </inputEntry>
+        <outputEntry id="_0C4C71F0-591A-4B63-BCA1-55E78E805D4B">
+          <text>"LOW"</text>
+        </outputEntry>
+        <outputEntry id="_6750015A-4AC4-4887-8D03-8AF80DEF6681">
+          <text>"APPOINTMENT AFTER 6 MONTHS IF PERSIST"</text>
+        </outputEntry>
+        <outputEntry id="_9CD54457-DC19-405F-B878-9D4D47211000">
+          <text>false</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>// Your annotations here</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_9AC08DC5-6299-4EB1-816B-B9188C04C71E">
+        <inputEntry id="_45564FFC-EEF1-451E-82C7-021757324DFA">
+          <text>&lt;=65</text>
+        </inputEntry>
+        <inputEntry id="_8B7B91CF-4827-4E71-9A15-F56212AE69F2">
+          <text>&lt;=6</text>
+        </inputEntry>
+        <inputEntry id="_5CE023B9-1E77-450D-9F91-A615F38AB1C3">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="_D13EC41E-FC00-419B-96DE-BC07B7E67B6A">
+          <text>"MODERATE"</text>
+        </outputEntry>
+        <outputEntry id="_56968DD8-6A76-4856-BAFB-00135D64B1C9">
+          <text>"TRANSFER TO PAIN UNIT"</text>
+        </outputEntry>
+        <outputEntry id="_22568265-F609-41A9-B0C3-D23577BE5B22">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="_D331BBE2-0C27-4E42-A99E-91E615430D84">
+        <inputEntry id="_D022C8AD-7AEB-43B7-9333-346BFB7EA04F">
+          <text>&lt;=65</text>
+        </inputEntry>
+        <inputEntry id="_8DDC46E3-711F-4D68-B408-112268F012C6">
+          <text>&gt;6</text>
+        </inputEntry>
+        <inputEntry id="_95E98EE8-7E43-449B-9026-01F829CA62F9">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="_7C3EA86F-FB78-46FD-BA18-0B845212DEB8">
+          <text>"HIGH"</text>
+        </outputEntry>
+        <outputEntry id="_6AF92233-BFBE-48EE-80BB-54E374C11DBE">
+          <text>"TRANSFER TO PAIN UNIT"</text>
+        </outputEntry>
+        <outputEntry id="_040AB9B2-7EAD-44DD-B479-DBAED191FDB0">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="_2F32EC80-960E-4CC3-983F-ABB25E6064E7">
+        <inputEntry id="_92D2991A-BBD5-453A-908E-9C8CB238EAD9">
+          <text>&gt;65</text>
+        </inputEntry>
+        <inputEntry id="_328F80AF-5000-44F5-8565-10812698D047">
+          <text>&lt;=6</text>
+        </inputEntry>
+        <inputEntry id="_01B45EFA-D139-4830-9185-31242A9D7E6F">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="_2A56C6C1-5806-415B-9020-BE9EAE52B64B">
+          <text>"MODERATE"</text>
+        </outputEntry>
+        <outputEntry id="_1B5081EA-97CB-454C-A247-5A9082FD3758">
+          <text>"STUDY GROUP"</text>
+        </outputEntry>
+        <outputEntry id="_DEB4FD0E-C9B1-4FDC-8796-31DA7F4FC265">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+      <rule id="_EDACF164-F15E-429C-824F-37C067717634">
+        <inputEntry id="_662F6582-CE41-462B-951C-DF4D291AB2C7">
+          <text>&gt;65</text>
+        </inputEntry>
+        <inputEntry id="_E0B1D910-E93D-4BA4-AD47-18B5751E217C">
+          <text>&gt;6</text>
+        </inputEntry>
+        <inputEntry id="_21435E9C-D72B-4A7A-9AB4-8564ACD43BF2">
+          <text>true</text>
+        </inputEntry>
+        <outputEntry id="_4A30F19B-7554-45CB-AB6E-3C8BB346F8B5">
+          <text>"HIGH"</text>
+        </outputEntry>
+        <outputEntry id="_B08ABB42-05D2-4E06-9A3D-0537833CC5E2">
+          <text>"STUDY GROUP"</text>
+        </outputEntry>
+        <outputEntry id="_36BDB522-B3FF-4A64-B251-1DA4F1A60C78">
+          <text>true</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  
+  <decision name="ScoreCalc" id="_8A21FCBE-E475-4861-8139-0ED185F09432">
+    <variable name="ScoreCalc" id="_208D25C8-377F-4B28-A99E-87AD84C1A346" typeRef="number" />
+    <informationRequirement id="_995A0C5E-A974-4BBF-B727-AA77EE392434">
+      <requiredInput href="#_FFE25794-C1EC-4DD0-9854-1AA9B576BD9A" />
+    </informationRequirement>
+    <literalExpression id="_ABE0B776-7D17-4F92-A83E-E3D42C4D9988" label="ScoreCalc" expressionLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/" typeRef="number">
+      <text>count([
+  DN4.burningPain,
+  DN4.painfulCold,
+  DN4.electricShock,
+  DN4.tingling,
+  DN4.pinsAndNeedles,
+  DN4.numbness,
+  DN4.itching,
+  DN4.touchHypoesthesia,
+  DN4.prickHypoesthesia,
+  DN4.brushingPain
+][item = true])</text>
+    </literalExpression>
+  </decision>
+  
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_92C61B6C-91D0-4942-B5B4-C7B7E8FC940F" name="Default DRD">
+      <dmndi:DMNShape id="_672D08CC-55EE-46E9-9221-BC236A91E876" dmnElementRef="_FFE25794-C1EC-4DD0-9854-1AA9B576BD9A" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="40" y="340" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_93A2F812-C3DD-442A-9119-7E91A1CEE435" dmnElementRef="_EFEAEE2B-2923-4CA5-85C8-C74C7AAD579C" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="120" y="120" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_7106DA2B-4506-4ECC-B28C-5F097184F451" dmnElementRef="_41DB2540-9728-498D-B80F-5F6557D6DDFA" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="260" y="340" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_5D335F60-C7D9-4316-BFA3-8B59CB8EFBF8" dmnElementRef="_954D409B-997A-4513-9147-BCC5BA185C43" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="360" y="140" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_8FB0EF03-AA93-493D-8659-C6B2CA4F8A27" dmnElementRef="_3DB9E24F-E136-4EE0-998A-2C46E58F247E">
+        <di:waypoint x="340" y="380" />
+        <di:waypoint x="440" y="180" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_B25FFAA3-ABFF-443D-A421-DA571D3D2A57" dmnElementRef="_751E1042-F5D6-4EB7-BDDB-85545EE27DFB">
+        <di:waypoint x="200" y="160" />
+        <di:waypoint x="360" y="180" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_72D15EDE-90BB-498E-A608-AFEDA594264D" dmnElementRef="_D9578675-7E77-4089-BF21-32A40A052666">
+        <di:waypoint x="120" y="380" />
+        <di:waypoint x="440" y="180" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNShape id="_165F13AC-8AEB-4E84-9282-DD5CE7C110E4" dmnElementRef="_8A21FCBE-E475-4861-8139-0ED185F09432" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="-20" y="0" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_6E35A402-2C13-46F8-9631-22ACF0F93715" dmnElementRef="_099DCE07-86FD-404D-B327-19026C3587DB">
+        <di:waypoint x="60" y="40" />
+        <di:waypoint x="200" y="120" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_2AB5BFBE-2E10-48DB-966F-95F2D97348A4" dmnElementRef="_995A0C5E-A974-4BBF-B727-AA77EE392434">
+        <di:waypoint x="120" y="380" />
+        <di:waypoint x="60" y="80" />
+      </dmndi:DMNEdge>
+      <dmndi:DMNEdge id="_1983A2BA-E602-4921-808A-D12856C6FB66" dmnElementRef="_1A1AC79B-A0A9-4ADE-BE58-1FA424BCC08F">
+        <di:waypoint x="60" y="40" />
+        <di:waypoint x="440" y="140" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
