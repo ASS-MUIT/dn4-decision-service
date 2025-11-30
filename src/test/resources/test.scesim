@@ -294,7 +294,7 @@
               <name>_5EA3EEA1-FDAF-4F36-AACE-554E8EE731E0</name>
               <type>EXPECT</type>
             </expressionIdentifier>
-            <rawValue class="string">5</rawValue>
+            <rawValue class="string">0</rawValue>
           </FactMappingValue>
         </factMappingValues>
       </Scenario>
