@@ -127,7 +127,11 @@
       <version>7.6.0</version>
       <scope>test</scope>
     </dependency>
-    
+    <dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.5.0</version>
+</dependency>
     <!-- 
     Activar en caso de querer usar la configuración CDS Hooks de HAPI FHIR
     https://mvnrepository.com/artifact/ca.uhn.hapi.fhir/hapi-fhir-server-cds-hooks 

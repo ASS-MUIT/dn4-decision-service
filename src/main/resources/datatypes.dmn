@@ -8,7 +8,7 @@
              typeLanguage="http://www.omg.org/spec/DMN/20180521/FEEL/"
              namespace="https://kie.org/dmn/_7F52E658-CE02-43E8-927D-76818BFB1091"
              id="_3DABCCCA-5624-40A7-9E78-15595B6013C7"
-             name="DMN_44A7ACE5-DC2E-43A0-9ECB-2FD11817AD28">
+             name="Data Types for DN4Decision">
              
   <itemDefinition id="_4796C5DA-14DC-4501-9E34-C0D5A3A4B1D6" name="PatientContext" isCollection="false">
     <itemComponent id="_A5D26D2F-DDD9-48D0-9F22-4A84ACE2501E" name="age" isCollection="false">
