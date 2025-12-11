@@ -41,14 +41,15 @@ class QuestionnaireResponse2Dn4Test {
     }
 
     @Test
-    void testFromHapiWithEmptyResponse() {
+    void testFromHapiPreloadedResponse() {
+        //Expected values based on the preloaded QuestionnaireResponse 824566 in the HAPI FHIR server (Version R5  )
         DN4 dn4 = QuestionnaireResponse2Dn4.fromHapi(questionnaireResponse);
 
         assertNotNull(dn4);
-        assertFalse(dn4.isBurningPain());
+        assertTrue(dn4.isBurningPain());
         assertFalse(dn4.isPainfulCold());
-        assertFalse(dn4.isElectricShock());
-        assertEquals(0, dn4.getScore());
+        assertTrue(dn4.isElectricShock());
+        assertEquals(7, dn4.getScore());
     }
 
     @Test
