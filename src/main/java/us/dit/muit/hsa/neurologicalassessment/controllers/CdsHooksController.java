@@ -29,6 +29,7 @@ import us.dit.muit.hsa.neurologicalassessment.entities.Card;
 import us.dit.muit.hsa.neurologicalassessment.entities.CdsRequest;
 import us.dit.muit.hsa.neurologicalassessment.entities.CdsResponse;
 import us.dit.muit.hsa.neurologicalassessment.entities.DN4;
+import us.dit.muit.hsa.neurologicalassessment.entities.Link;
 import us.dit.muit.hsa.neurologicalassessment.entities.NeuropathicAdvice;
 import us.dit.muit.hsa.neurologicalassessment.entities.Source;
 import us.dit.muit.hsa.neurologicalassessment.services.QuestionnaireResponse2Dn4;
@@ -167,11 +168,15 @@ public class CdsHooksController {
 
         // 5. Construir la Card de respuesta
         Card card = new Card(
-                "Riesgo DN4: " + advice.getSeverity(),
-                "El paciente presenta un score de " + dn4Data.getScore() + ". Se recomienda acción.",
-                advice.getFollowUp(),
+                "Neuropathic Pain Detected: " + advice.getIsNeuropathic() + " Severity: " + advice.getSeverity(),
+                "DN4 score for the patient is " + dn4Data.getScore() + ". Recommendation about follow-up: " + advice.getFollowUp(),
+                "info",
                 new Source("Kogito DMN Engine", "http://localhost:8080"),
-                List.of()
+                List.of(new Link(
+                        "More information about the dn4 questionnaire", // Label
+                        "https://www.physiotutors.com/es/questionnaires/dn4-questionnaire-neuropathic-pain/", // Destination URL
+                        "absolute" // Type (always absolute for web links)
+                ))
         );
 
         return new CdsResponse(List.of(card));
