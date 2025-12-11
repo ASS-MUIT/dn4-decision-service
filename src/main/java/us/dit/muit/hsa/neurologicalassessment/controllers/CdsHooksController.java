@@ -5,13 +5,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.hl7.fhir.r5.model.Bundle;
 import org.hl7.fhir.r5.model.Patient;
 import org.hl7.fhir.r5.model.QuestionnaireResponse;
+import org.hl7.fhir.r5.model.Resource;
 import org.kie.dmn.api.core.DMNResult;
 import org.kie.kogito.Application;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,9 +36,6 @@ import us.dit.muit.hsa.neurologicalassessment.services.QuestionnaireResponse2Dn4
 @RestController
 @CrossOrigin // Importante para que funcione desde navegadores externos
 public class CdsHooksController {
-
-    @Autowired
-    private IParser fhirParser;
 
     private static final Logger log = LoggerFactory.getLogger(CdsHooksController.class);
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -64,7 +62,7 @@ public class CdsHooksController {
                                         // 2. El Cuestionario Respondido (DN4)
                                         // Buscamos: Del paciente actual + Que sea el cuestionario DN4 específico (hay que cambiar por la url del questionnaire exacta) + El más reciente
                                         // "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://example.org/Questionnaire/neuropathic-pain-dn4&status=completed&_sort=-authored&_count=1"
-                                        "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://example.org/Questionnaire/neuropathic-pain-dn4&status=completed&_sort=-authored&_count=1"
+                                        "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://hapi.fhir.org/baseR5/Questionnaire/814324&status=completed&_sort=-authored&_count=1"
                                 )
                         )
                 )
@@ -82,6 +80,8 @@ public class CdsHooksController {
         String fhirServerUrl = request.fhirServer();
         String patientId = (String) contextData.get("patientId");
         FhirContext ctx = FhirContext.forR5();
+        IParser parser = ctx.newJsonParser();
+        ObjectMapper jacksonMapper = new ObjectMapper();
 
         Date birthDate = null;
         try {
@@ -90,9 +90,9 @@ public class CdsHooksController {
             // 1. Obtener el objeto crudo (que es un LinkedHashMap)
             Object rawPatient = prefetchData.get("patientData");
             // 2. Convertir el Mapa a String JSON (Serialización intermedia)
-            patientJson = objectMapper.writeValueAsString(rawPatient);
+            patientJson = jacksonMapper.writeValueAsString(rawPatient);
             // 3. Usar el Parser de HAPI para crear el Objeto Real (Deserialización FHIR)
-            IParser parser = ctx.newJsonParser();
+
             Patient patient = parser.parseResource(Patient.class, patientJson);
             birthDate = patient.getBirthDate();
             if (birthDate == null) {
@@ -121,11 +121,16 @@ public class CdsHooksController {
         DN4 dn4Data = null;
         try {
             Object rawDn4Response = prefetchData.get("responseDN4");
-            String dn4Json = objectMapper.writeValueAsString(rawDn4Response);
-            IParser parser = ctx.newJsonParser();
-            QuestionnaireResponse dn4Response = parser.parseResource(QuestionnaireResponse.class, dn4Json);
-            if (dn4Response == null) {
-                // Similarmente, leer del servidor FHIR si no viene en prefetch
+            String dn4Json = jacksonMapper.writeValueAsString(rawDn4Response);
+            Bundle bundle = parser.parseResource(Bundle.class, dn4Json);
+            QuestionnaireResponse dn4Response = null;
+            if (bundle.hasEntry()) {
+                Resource resource = bundle.getEntryFirstRep().getResource();
+
+                // Verificar que lo que viene dentro es lo que esperamos
+                if (resource instanceof QuestionnaireResponse) {
+                    dn4Response = (QuestionnaireResponse) resource;
+                }// Similarmente, leer del servidor FHIR si no viene en prefetch
             }
             dn4Data = QuestionnaireResponse2Dn4.fromHapi(dn4Response);
 
