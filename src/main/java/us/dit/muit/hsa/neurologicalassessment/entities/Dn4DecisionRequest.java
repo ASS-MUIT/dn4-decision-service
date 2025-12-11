@@ -1,8 +1,8 @@
 package us.dit.muit.hsa.neurologicalassessment.entities;
 
 /**
- * Request para el endpoint /Dn4Decision.
- * Contiene los datos de entrada necesarios para la decisión DMN.
+ * Request para el endpoint /Dn4Decision. Contiene los datos de entrada
+ * necesarios para la decisión DMN.
  */
 public class Dn4DecisionRequest {
 

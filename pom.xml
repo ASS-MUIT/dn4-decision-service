@@ -113,6 +113,29 @@
       <artifactId>junit-jupiter-engine</artifactId>
       <scope>test</scope>
     </dependency>
+    
+    <!-- HAPI FHIR dependencies for R5 -->
+    <dependency>
+      <groupId>ca.uhn.hapi.fhir</groupId>
+      <artifactId>hapi-fhir-structures-r5</artifactId>
+      <version>7.6.0</version>
+    </dependency>
+    
+    <dependency>
+      <groupId>ca.uhn.hapi.fhir</groupId>
+      <artifactId>hapi-fhir-client</artifactId>
+      <version>7.6.0</version>
+      <scope>test</scope>
+    </dependency>
+    
+    <!-- 
+    Activar en caso de querer usar la configuración CDS Hooks de HAPI FHIR
+    https://mvnrepository.com/artifact/ca.uhn.hapi.fhir/hapi-fhir-server-cds-hooks 
+<dependency>
+    <groupId>ca.uhn.hapi.fhir</groupId>
+    <artifactId>hapi-fhir-server-cds-hooks</artifactId>
+    <version>8.6.0</version>
+</dependency>-->
   </dependencies>
 
   <build>

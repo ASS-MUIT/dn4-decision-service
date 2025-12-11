@@ -20,6 +20,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(scanBasePackages = { "us.dit.muit.hsa.neurologicalassessment.**", "kie.org.**",
         "us.dit.hsa.kogito.dn4ds.**", "org.kie.kogito.**", "http**" })
+/*
+HAbilitar en caso de querer usar la configuración CDS Hooks de HAPI FHIR
+@Import({
+    ca.uhn.hapi.fhir.cdshooks.config.CdsHooksConfig.class // Importa la config oficial
+})*/
 public class KogitoApplication {
 
     public static void main(String[] args) {
