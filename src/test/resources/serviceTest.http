@@ -4,7 +4,7 @@ HTTP/1.1 200  - OK
 vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
 content-type: application/json
 transfer-encoding: chunked
-date: Thu, 11 Dec 2025 18:22:55 GMT
+date: Fri, 12 Dec 2025 15:18:04 GMT
 connection: close
 ###
 POST http://localhost:8080/cds-services/dn4-advice
@@ -86,5 +86,104 @@ HTTP/1.1 200  - OK
 vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
 content-type: application/json
 transfer-encoding: chunked
-date: Thu, 11 Dec 2025 18:46:01 GMT
+date: Fri, 12 Dec 2025 15:18:04 GMT
+connection: close
+###
+POST http://localhost:8080/cds-services/dn4-advice
+Content-Type: application/json
+
+{
+  "hook": "patient-view",
+  "hookInstance": "d60f-4318-9122",
+  "fhirServer": "http://hapi.fhir.org/baseR5/",
+  "context": {
+    "userId": "Practitioner/856",
+    "patientId": "Patient/814238"
+  },
+  "prefetch": {
+    "responseDN4": {
+      "resourceType": "Bundle",
+      "type": "searchset",
+      "total": 1,
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "QuestionnaireResponse",
+            "id": "824566",
+            "status": "completed",
+            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/814324",
+            "subject": {
+              "reference": "Patient/814238"
+            },
+            "item": [
+              {
+                "linkId": "1",
+                "item": [
+                  {
+                    "linkId": "1.1",
+                    "item": [
+                      { "linkId": "1.1.1", "answer": [{ "valueBoolean": false }] },
+                      { "linkId": "1.1.2", "answer": [{ "valueBoolean": false }] },
+                      { "linkId": "1.1.3", "answer": [{ "valueBoolean": false }] }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2",
+                    "item": [
+                      { "linkId": "1.2.1", "answer": [{ "valueBoolean": false }] },
+                      { "linkId": "1.2.2", "answer": [{ "valueBoolean": false }] },
+                      { "linkId": "1.2.3", "answer": [{ "valueBoolean": true }] },
+                      { "linkId": "1.2.4", "answer": [{ "valueBoolean": false }] }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "2",
+                "item": [
+                  {
+                    "linkId": "2.1",
+                    "item": [
+                      { "linkId": "2.1.1", "answer": [{ "valueBoolean": false }] },
+                      { "linkId": "2.1.2", "answer": [{ "valueBoolean": false }] }
+                    ]
+                  },
+                  { "linkId": "2.2", "answer": [{ "valueBoolean": true }] }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+
+HTTP/1.1 200  - OK
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+content-type: application/json
+transfer-encoding: chunked
+date: Fri, 12 Dec 2025 15:37:21 GMT
+connection: close
+###
+POST http://localhost:8080/cds-services/dn4-advice
+Content-Type: application/json
+
+{
+  "hook": "patient-view",
+  "hookInstance": "d60f-4318-9122",
+  "fhirServer": "http://hapi.fhir.org/baseR5/",
+  "context": {
+    "userId": "Practitioner/856",
+    "patientId": "Patient/814238"
+  },
+  "prefetch": {
+    }
+}
+
+HTTP/1.1 200  - OK
+vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
+content-type: application/json
+transfer-encoding: chunked
+date: Fri, 12 Dec 2025 15:38:25 GMT
 connection: close

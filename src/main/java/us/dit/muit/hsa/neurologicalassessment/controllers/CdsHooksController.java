@@ -181,14 +181,18 @@ public class CdsHooksController {
             // 1. Getting LinkedHashMap Object, from prefetch
             // Object rawPatient = prefetchData.get("patientData");
             Patient patient = null;
-            Map<String, Object> rawPatient = (Map<String, Object>) prefetchData.get("patientData");
+            boolean isPatient = false;
+            boolean hasBirthDate = false;
+            Map<String, Object> rawPatient = null;
+            if (prefetchData.size() > 0 && prefetchData.containsKey("patientData")) {
+                rawPatient = (Map<String, Object>) prefetchData.get("patientData");
 
-            // Validating if the resourceType is Patient
-            boolean isPatient = "Patient".equals(rawPatient.get("resourceType"));
+                // Validating if the resourceType is Patient
+                isPatient = "Patient".equals(rawPatient.get("resourceType"));
 
-            // Validating the presence of birthDate
-            boolean hasBirthDate = rawPatient.containsKey("birthDate") && rawPatient.get("birthDate") != null;
-
+                // Validating the presence of birthDate
+                hasBirthDate = rawPatient.containsKey("birthDate") && rawPatient.get("birthDate") != null;
+            }
             if (isPatient && hasBirthDate) {
                 log.debug("Raw Patient Data from prefetch: " + rawPatient.toString());
                 // 2. Convertir el Mapa a String JSON (Serialización intermedia)
@@ -233,7 +237,10 @@ public class CdsHooksController {
     private QuestionnaireResponse getQuestionnaireResponse(Map< String, Object> prefetchData, String fhirServerUrl, String patientId, FhirContext ctx, IParser parser, ObjectMapper jacksonMapper) {
         QuestionnaireResponse dn4Response = null;
 
-        Object rawDn4Response = prefetchData.get("responseDN4");
+        Object rawDn4Response = null;
+        if (prefetchData.size() > 0 && prefetchData.containsKey("responseDN4")) {
+            rawDn4Response = prefetchData.get("responseDN4");
+        }
 
         if (rawDn4Response != null) {
             try {
