@@ -52,17 +52,16 @@ public class CdsHooksController {
                         Map.of(
                                 "hook", "patient-view",
                                 //https://cds-hooks.hl7.org/hooks/patient-view.html
-                                //patientId and userId are requiered in context
+                                //patientId and userId are requiered in context within a patient-view hook
                                 //with the format Patient/xxx and Practitioner/yyy
                                 "id", "dn4-advice",
                                 "title", "Neuropathic pain assessment using (DN4)",
                                 "description", "Assess pain and analyze the risk of neuropathic pain based on symptoms.",
                                 "prefetch", Map.of(
-                                        // 1. Datos del Paciente (Para la edad)                    
+                                        // 1. Patient Data (In this simple sample only age is used)                    
                                         "patientData", "Patient/{{context.patientId}}",
-                                        // 2. El Cuestionario Respondido (DN4)
-                                        // Buscamos: Del paciente actual + Que sea el cuestionario DN4 específico (hay que cambiar por la url del questionnaire exacta) + El más reciente
-                                        // "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://example.org/Questionnaire/neuropathic-pain-dn4&status=completed&_sort=-authored&_count=1"
+                                        // 2. The QuestionnaireResponse with the DN4 answers
+                                        // Search for a QuestionnaireResponse where: Patient is the context patient + Contains answers to the Questionnaire of interest (URL of the DN4 Questionnaire) + is the latest one                                        
                                         "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://hapi.fhir.org/baseR5/Questionnaire/814324&status=completed&_sort=-authored&_count=1"
                                 )
                         )

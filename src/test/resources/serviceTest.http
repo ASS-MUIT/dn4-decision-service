@@ -4,7 +4,7 @@ HTTP/1.1 200  - OK
 vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
 content-type: application/json
 transfer-encoding: chunked
-date: Thu, 11 Dec 2025 16:59:40 GMT
+date: Thu, 11 Dec 2025 18:22:55 GMT
 connection: close
 ###
 POST http://localhost:8080/cds-services/dn4-advice
@@ -82,9 +82,9 @@ Content-Type: application/json
   }
 }
 
-HTTP/1.1 500  - Internal Server Error
+HTTP/1.1 200  - OK
 vary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers
 content-type: application/json
 transfer-encoding: chunked
-date: Thu, 11 Dec 2025 16:59:49 GMT
+date: Thu, 11 Dec 2025 18:46:01 GMT
 connection: close
