@@ -1,7 +1,9 @@
-# 🏥 DN4 Decision Service
 <p align="center">
   <img src="resources/docs/img/frameworks.jpg" alt="Technology Stack" width="60%">
 </p>
+
+# 🏥 DN4 Decision Service
+
 ## 📋 Overview
 
 This is the base code for the activity covering the CDSS Topic in HSA, within the MUIT-US (Master's Degree in Telecommunication Engineering, University of Seville). This project implements a **Clinical Decision Support service (CDSS)** that provides recommendations to neurologists based on DN4 (Douleur Neuropathique 4 Questions) questionnaire results. The DN4 is a validated screening tool used to identify neuropathic pain in patients.
