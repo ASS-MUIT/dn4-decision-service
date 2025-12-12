@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package us.dit.hsa.kogito.dn4ds;
+package us.dit.muit.hsa.neurologicalassessment;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication(scanBasePackages = { "us.dit.muit.hsa.neurologicalassessment.**", "kie.org.**",
-        "us.dit.hsa.kogito.dn4ds.**", "org.kie.kogito.**", "http**" })
+@SpringBootApplication(scanBasePackages = {"us.dit.muit.hsa.neurologicalassessment.**", "kie.org.**",
+    "us.dit.muit.hsa.neurologicalassessment.**", "org.kie.kogito.**", "http**"})
 /*
 HAbilitar en caso de querer usar la configuración CDS Hooks de HAPI FHIR
 @Import({

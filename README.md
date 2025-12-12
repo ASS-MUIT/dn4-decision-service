@@ -73,60 +73,66 @@ The project includes test data available in the public HAPI FHIR test server:
 ├── 📄 pom.xml                                         # Maven configuration
 ├── 📄 README.md                                       # Project documentation
 ├── 📂 .vscode/                                        # VS Code settings
-├── 📂 src/
-│   ├── 📂 main/
-│   │   ├── 📂 java/
-│   │   │   ├── 📂 us/dit/hsa/kogito/dn4ds/           # Kogito application package
-│   │   │   │   ├── ☕ KogitoApplication.java         # Spring Boot main application
-│   │   │   │   └── ☕ CorsConfig.java                # CORS configuration
-│   │   │   └── 📂 us/dit/muit/hsa/neurologicalassessment/  # Main application package
-│   │   │       ├── 📂 controllers/
-│   │   │       │   └── ☕ CdsHooksController.java    # 🪝 CDS Hooks API endpoints
-│   │   │       ├── 📂 entities/
-│   │   │       │   ├── ☕ DN4.java                    # 📋 DN4 data model
-│   │   │       │   ├── ☕ NeuropathicAdvice.java     # 💡 Decision output model
-│   │   │       │   ├── ☕ PatientContext.java        # 👤 Patient context data
-│   │   │       │   ├── ☕ Dn4DecisionRequest.java    # 📥 Kogito request model
-│   │   │       │   ├── ☕ Dn4DecisionResponse.java   # 📤 Kogito response model
-│   │   │       │   ├── ☕ CdsRequest.java             # 🪝 CDS Hooks request
-│   │   │       │   ├── ☕ CdsResponse.java            # 🪝 CDS Hooks response
-│   │   │       │   ├── ☕ Card.java                   # 🎴 CDS Hooks card
-│   │   │       │   ├── ☕ Link.java                   # 🔗 Card link
-│   │   │       │   └── ☕ Source.java                 # 🏷️ Card source
-│   │   │       └── 📂 services/
-│   │   │           ├── ☕ QuestionnaireResponse2Dn4.java     # 🔄 FHIR to DN4 converter
-│   │   │           ├── ☕ Dn42QuestionnnaireResponse.java    # 🔄 DN4 to FHIR converter
-│   │   │           ├── ☕ QuestionnaireResponseFactory.java  # 🏭 Test data factory
-│   │   │           └── ☕ FhirTestUtils.java                 # 🧪 FHIR test utilities
-│   │   └── 📂 resources/
-│   │       ├── 📄 application.properties              # ⚙️ Application configuration
-│   │       ├── 📄 Dn4Decision.dmn                     # 🧠 Main decision model
-│   │       ├── 📄 datatypes.dmn                       # 📊 Data type definitions
-│   │       ├── 📄 test.scesim                         # 🧪 Test scenarios (visual)
-│   │       ├── 📂 docs/
-│   │       │   └── 📂 img/
-│   │       │       └── 🖼️ frameworks.jpg              # Technology stack image
-│   │       └── 📂 META-INF/
-│   │           ├── 📂 decisionSVG/
-│   │           │   └── 🖼️ Dn4Decision.svg            # DMN decision diagram
-│   │           └── 📂 resources/
-│   │               └── 📄 index.html                  # Web UI (if available)
-│   └── 📂 test/
-│       └── 📂 java/
-│           ├── 📂 testscenario/
-│           │   └── ☕ KogitoScenarioJunitActivatorTest.java  # Scenario test activator
-│           ├── 📂 us/dit/hsa/kogito/dn4ds/
-│           │   └── ☕ Dn4DecisionIntegrationTest.java        # 🧪 Integration tests
-│           └── 📂 us/dit/muit/hsa/neurologicalassessment/
-│               └── 📂 services/
-│                   ├── ☕ QuestionnaireResponse2Dn4Test.java      # 🧪 FHIR conversion tests
-│                   └── ☕ Dn42QuestionnnaireResponseTest.java     # 🧪 Reverse conversion tests
-└── 📂 target/                                         # Build output directory
+└── 📂 src/
+    ├── 📂 main/
+    │   ├── 📂 java/
+    │   │   └── 📂 us/dit/muit/hsa/neurologicalassessment/  # Main application package
+    │   │       ├── ☕ KogitoApplication.java         # Spring Boot main application
+    │   │       ├── 📂 conf/
+    │   │       │   └── ☕ CorsConfig.java            # CORS configuration
+    │   │       ├── 📂 controllers/
+    │   │       │   └── ☕ CdsHooksController.java    # 🪝 CDS Hooks API endpoints
+    │   │       ├── 📂 entities/
+    │   │       │   ├── ☕ DN4.java                    # 📋 DN4 data model
+    │   │       │   ├── ☕ NeuropathicAdvice.java     # 💡 Decision output model
+    │   │       │   ├── ☕ PatientContext.java        # 👤 Patient context data
+    │   │       │   ├── ☕ Dn4DecisionRequest.java    # 📥 Kogito request model
+    │   │       │   ├── ☕ Dn4DecisionResponse.java   # 📤 Kogito response model
+    │   │       │   ├── ☕ CdsRequest.java             # 🪝 CDS Hooks request
+    │   │       │   ├── ☕ CdsResponse.java            # 🪝 CDS Hooks response
+    │   │       │   ├── ☕ Card.java                   # 🎴 CDS Hooks card
+    │   │       │   ├── ☕ Link.java                   # 🔗 Card link
+    │   │       │   └── ☕ Source.java                 # 🏷️ Card source
+    │   │       └── 📂 services/
+    │   │           ├── ☕ QuestionnaireResponse2Dn4.java     # 🔄 FHIR to DN4 converter
+    │   │           ├── ☕ Dn42QuestionnnaireResponse.java    # 🔄 DN4 to FHIR converter
+    │   │           ├── ☕ QuestionnaireResponseFactory.java  # 🏭 Test data factory
+    │   │           └── ☕ FhirTestUtils.java                 # 🧪 FHIR test utilities
+    │   └── 📂 resources/
+    │       ├── 📄 application.properties              # ⚙️ Application configuration
+    │       ├── 📄 Dn4Decision.dmn                     # 🧠 Main decision model
+    │       ├── 📄 datatypes.dmn                       # 📊 Data type definitions
+    │       ├── 📄 test.scesim                         # 🧪 Test scenarios (visual)
+    │       ├── 📂 docs/
+    │       │   └── 📂 img/
+    │       │       └── 🖼️ frameworks.jpg              # Technology stack image
+    │       └── 📂 META-INF/
+    │           ├── 📂 decisionSVG/
+    │           │   └── 🖼️ Dn4Decision.svg            # DMN decision diagram
+    │           └── 📂 resources/
+    │               └── 📄 index.html                  # Web UI (if available)
+    └── 📂 test/
+        ├── 📂 java/
+        │   ├── 📂 testscenario/
+        │   │   └── ☕ KogitoScenarioJunitActivatorTest.java  # Scenario test activator
+        │   ├── 📂 us/dit/hsa/kogito/dn4ds/
+        │   │   └── ☕ Dn4DecisionIntegrationTest.java        # 🧪 Integration tests
+        │   └── 📂 us/dit/muit/hsa/neurologicalassessment/
+        │       └── 📂 services/
+        │           ├── ☕ QuestionnaireResponse2Dn4Test.java      # 🧪 FHIR conversion tests
+        │           └── ☕ Dn42QuestionnnaireResponseTest.java     # 🧪 Reverse conversion tests
+        └── 📂 resources/
+            ├── 📄 serviceTest.http   # 🌐 HTTP REST API test requests (HttpBook extension in VS Code recomended)
+            └── 📄 test.scesim        # 🧪 DMN test scenarios (Kogito)
 ```
 
 **Package Organization:**
-- 🎯 `us.dit.hsa.kogito.dn4ds` - Kogito application bootstrap and configuration
-- 🎯 `us.dit.muit.hsa.neurologicalassessment` - Main application logic (CDS Hooks, FHIR, entities)
+- 🎯 `us.dit.muit.hsa.neurologicalassessment` - Main application package containing all components
+  - Application bootstrap (KogitoApplication)
+  - Configuration (conf/)
+  - REST controllers (controllers/)
+  - Data models and entities (entities/)
+  - Business services (services/)
 
 
 
