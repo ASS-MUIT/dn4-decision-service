@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="resources/docs/img/frameworks.jpg" alt="Technology Stack" width="60%">
+  <img src="src/main/resources/docs/img/frameworks.jpg" alt="Technology Stack" width="60%">
 </p>
 
 # 🏥 DN4 Decision Service
