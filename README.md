@@ -122,7 +122,7 @@ The project includes test data available in the public HAPI FHIR test server:
         │           ├── ☕ QuestionnaireResponse2Dn4Test.java      # 🧪 FHIR conversion tests
         │           └── ☕ Dn42QuestionnnaireResponseTest.java     # 🧪 Reverse conversion tests
         └── 📂 resources/
-            ├── 📄 serviceTest.http   # 🌐 HTTP REST API test requests (HttpBook extension in VS Code recomended)
+            ├── 📄 serviceTest.http   # 🌐 Requests for REST API test (4 HttpBook extension in VS Code)
             └── 📄 test.scesim        # 🧪 DMN test scenarios (Kogito)
 ```
 
@@ -132,7 +132,7 @@ The project includes test data available in the public HAPI FHIR test server:
   - Configuration (conf/)
   - REST controllers (controllers/)
   - Data models and entities (entities/)
-  - Business services (services/)
+  - Business services and utilities (services/)
 
 
 
@@ -429,9 +429,9 @@ The service implements clinical guidelines for neuropathic pain assessment:
 
 1. **Diagnosis Threshold**: DN4 score ≥ 4 indicates likely neuropathic pain
 2. **Severity Classification**:
-   - LOW: Score 4-5
-   - MODERATE: Score 6-7
-   - HIGH: Score 8-10
+   - LOW: Score 0-3
+   - MODERATE: Score 4-6
+   - HIGH: Score 7-10
 3. **Age-based Recommendations**
 
 ## 🚧 Future Enhancements
