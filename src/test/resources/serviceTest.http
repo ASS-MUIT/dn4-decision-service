@@ -16,12 +16,12 @@ Content-Type: application/json
   "fhirServer": "http://hapi.fhir.org/baseR5/",
   "context": {
     "userId": "Practitioner/856",
-    "patientId": "Patient/814238"
+    "patientId": "Patient/dn4-test-patient"
   },
   "prefetch": {
     "patientData": {
       "resourceType": "Patient",
-      "id": "814238",
+      "id": "dn4-test-patient",
       "birthDate": "1974-12-25T14:35:45-05:00" 
     },
     "responseDN4": {
@@ -32,11 +32,11 @@ Content-Type: application/json
         {
           "resource": {
             "resourceType": "QuestionnaireResponse",
-            "id": "824566",
+            "id": "response-example-score-7",
             "status": "completed",
-            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/814324",
+            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
             "subject": {
-              "reference": "Patient/814238"
+              "reference": "Patient/dn4-test-patient"
             },
             "item": [
               {
@@ -98,7 +98,7 @@ Content-Type: application/json
   "fhirServer": "http://hapi.fhir.org/baseR5/",
   "context": {
     "userId": "Practitioner/856",
-    "patientId": "Patient/814238"
+    "patientId": "Patient/dn4-test-patient"
   },
   "prefetch": {
     "responseDN4": {
@@ -109,11 +109,11 @@ Content-Type: application/json
         {
           "resource": {
             "resourceType": "QuestionnaireResponse",
-            "id": "824566",
+            "id": "response-example-score-7",
             "status": "completed",
-            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/814324",
+            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
             "subject": {
-              "reference": "Patient/814238"
+              "reference": "Patient/dn4-test-patient"
             },
             "item": [
               {
@@ -175,7 +175,7 @@ Content-Type: application/json
   "fhirServer": "http://hapi.fhir.org/baseR5/",
   "context": {
     "userId": "Practitioner/856",
-    "patientId": "Patient/814238"
+    "patientId": "Patient/dn4-test-patient"
   },
   "prefetch": {
     }

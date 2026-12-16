@@ -1,0 +1,92 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "response-example-score-7",
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/dn4-test-patient"
+  },
+  "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
+  "authored": "2023-11-28T10:00:00Z",
+  "item": [
+    {
+      "linkId": "1",
+      "text": "Section 1: Pain Symptoms",
+      "item": [
+        {
+          "linkId": "1.1",
+          "text": "Characteristics",
+          "item": [
+            {
+              "linkId": "1.1.1",
+              "text": "Burning pain?",
+              "answer": [ { "valueBoolean": true } ]
+            },
+            {
+              "linkId": "1.1.2",
+              "text": "Painful cold?",
+              "answer": [ { "valueBoolean": false } ]
+            },
+            {
+              "linkId": "1.1.3",
+              "text": "Electric shocks?",
+              "answer": [ { "valueBoolean": true } ]
+            }
+          ]
+        },
+        {
+          "linkId": "1.2",
+          "text": "Sensations",
+          "item": [
+            {
+              "linkId": "1.2.1",
+              "text": "Tingling?",
+              "answer": [ { "valueBoolean": true } ]
+            },
+            {
+              "linkId": "1.2.2",
+              "text": "Pins and needles?",
+              "answer": [ { "valueBoolean": true } ]
+            },
+            {
+              "linkId": "1.2.3",
+              "text": "Numbness?",
+              "answer": [ { "valueBoolean": true } ]
+            },
+            {
+              "linkId": "1.2.4",
+              "text": "Itching?",
+              "answer": [ { "valueBoolean": false } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "2",
+      "text": "Section 2: Physical Examination",
+      "item": [
+        {
+          "linkId": "2.1",
+          "text": "Examination",
+          "item": [
+            {
+              "linkId": "2.1.1",
+              "text": "Touch hypoesthesia?",
+              "answer": [ { "valueBoolean": true } ]
+            },
+            {
+              "linkId": "2.1.2",
+              "text": "Prick hypoesthesia?",
+              "answer": [ { "valueBoolean": false } ]
+            }
+          ]
+        },
+        {
+          "linkId": "2.2",
+          "text": "Allodynia?",
+          "answer": [ { "valueBoolean": true } ]
+        }
+      ]
+    }
+  ]
+}

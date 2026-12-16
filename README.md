@@ -21,10 +21,10 @@ The sample analyzes the answers to a DN4 questionnaire and some patient data to 
 
 The service is built using:
 - **DMN**: Decision modeling standard for clinical rules, for the decision logic (following a knowledge driven or expert system pattern)
-- **Kogito 999-SNAPSHOT**: Business automation framework for DMN (Decision Model and Notation) execution
-- **Spring Boot 3.2.5**: Application framework
+- **Kogito 10.2.0 (Apache KIE)**: Business automation framework for DMN (Decision Model and Notation) execution
+- **Spring Boot 3.5.16**: Application framework
 - **Java 17**: Programming language
-- **HAPI FHIR R5 (7.6.0)**: Open-source FHIR implementation library for Java, easing the healthcare data exchange
+- **HAPI FHIR R5 (9.0.1)**: Open-source FHIR implementation library for Java, easing the healthcare data exchange
 
 ## 🔗 Standards and Interoperability
 
@@ -62,9 +62,23 @@ DN4 dn4 = QuestionnaireResponse2Dn4.fromHapi(response);
 ### 🧪 FHIR Test Data
 
 The project includes test data available in the public HAPI FHIR test server:
-- Questionnaire: http://hapi.fhir.org/baseR5/Questionnaire/814324
-- QuestionnaireResponse: http://hapi.fhir.org/baseR5/QuestionnaireResponse/824566
-- Patient: http://hapi.fhir.org/baseR5/Patient/814238
+- Questionnaire: http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4
+- QuestionnaireResponse: http://hapi.fhir.org/baseR5/QuestionnaireResponse/response-example-score-7
+- Patient: http://hapi.fhir.org/baseR5/Patient/dn4-test-patient
+
+> **Note:** The public HAPI FHIR test server is periodically purged, so these resources may no longer be available. If you cannot find them on the server, you can recreate all three at once with the FHIR transaction Bundle in the [`resources/`](resources/) folder of this repository, [`DN4TransactionBundle.json`](resources/DN4TransactionBundle.json):
+>
+> ```bash
+> curl -X POST -H "Content-Type: application/fhir+json" \
+>   --data @resources/DN4TransactionBundle.json \
+>   http://hapi.fhir.org/baseR5
+> ```
+>
+> The Bundle creates the resources with `PUT` and fixed ids, so they always get the same ids listed above, and sending it again updates them instead of creating duplicates. The QuestionnaireResponse is linked to the Questionnaire through its canonical URL (`http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4`), which is the same URL the CDS Hooks service looks for, so no code changes are needed after recreating the data.
+>
+> The same resources are also available as standalone files: [`DN4Questionnaire.json`](resources/DN4Questionnaire.json) and [`DN4QuestionnaireResponseSample.json`](resources/DN4QuestionnaireResponseSample.json).
+>
+> **Note:** The public HAPI FHIR server does not match the `questionnaire` search parameter against the canonical URL, so the `responseDN4` prefetch query returns no results there. When the service has to fetch the data itself, it searches by `subject` and `status` and checks the `questionnaire` URL in code.
 
 ## 📁 Project Structure
 
@@ -115,9 +129,8 @@ The project includes test data available in the public HAPI FHIR test server:
         ├── 📂 java/
         │   ├── 📂 testscenario/
         │   │   └── ☕ KogitoScenarioJunitActivatorTest.java  # Scenario test activator
-        │   ├── 📂 us/dit/hsa/kogito/dn4ds/
-        │   │   └── ☕ Dn4DecisionIntegrationTest.java        # 🧪 Integration tests
         │   └── 📂 us/dit/muit/hsa/neurologicalassessment/
+        │       ├── ☕ Dn4DecisionIntegrationTest.java        # 🧪 Integration tests
         │       └── 📂 services/
         │           ├── ☕ QuestionnaireResponse2Dn4Test.java      # 🧪 FHIR conversion tests
         │           └── ☕ Dn42QuestionnnaireResponseTest.java     # 🧪 Reverse conversion tests
@@ -237,7 +250,7 @@ Returns the list of available CDS services that can be invoked.
       "description": "Assess pain and analyze the risk of neuropathic pain based on symptoms.",
       "prefetch": {
         "patientData", "Patient/{{context.patientId}}",
-        "responseDN4": "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://hapi.fhir.org/baseR5/Questionnaire/814324&status=completed&_sort=-authored&_count=1"
+        "responseDN4": "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4&status=completed&_sort=-authored&_count=1"
       }
     }
   ]
@@ -258,12 +271,12 @@ Executes the DN4 neuropathic pain assessment service when triggered by the `pati
   "hook": "patient-view",
   "context": {
     "userId": "Practitioner/example",
-    "patientId": "Patient/814238"
+    "patientId": "Patient/dn4-test-patient"
   },
    "prefetch": {
     "patientData": {
       "resourceType": "Patient",
-      "id": "814238",
+      "id": "dn4-test-patient",
       "birthDate": "1974-12-25T14:35:45-05:00" 
     },
     "responseDN4": {
@@ -274,11 +287,11 @@ Executes the DN4 neuropathic pain assessment service when triggered by the `pati
         {
           "resource": {
             "resourceType": "QuestionnaireResponse",
-            "id": "824566",
+            "id": "response-example-score-7",
             "status": "completed",
-            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/814324",
+            "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
             "subject": {
-              "reference": "Patient/814238"
+              "reference": "Patient/dn4-test-patient"
             },
             "item": [
               {
@@ -409,16 +422,17 @@ kogito.decisions.validation=IGNORE
 ```
 
 **Important notes:**
-- `kogito.decisions.validation=IGNORE` is required for Kogito 999-SNAPSHOT to bypass DMN validation issues
-- The service uses DMN 1.2 format (required by Kogito 999-SNAPSHOT)
+- `kogito.decisions.validation=IGNORE` disables DMN validation at build time, to bypass DMN validation issues
+- The decision models use DMN 1.2 format
 
 ## 📦 Dependencies
 
 Main dependencies:
 
-- **Spring Boot 3.2.5**: Application framework
-- **Kogito 999-SNAPSHOT**: DMN decision engine
-- **HAPI FHIR 7.6.0**: FHIR R5 structures and client
+- **Spring Boot 3.5.16**: Application framework (Kogito 10.2.0 is built on Spring Boot 3.5, so do not upgrade to Spring Boot 4.x)
+- **Kogito 10.2.0**: DMN decision engine (`org.drools:drools-decisions-spring-boot-starter`), with versions aligned through `kogito-spring-boot-bom`
+- **HAPI FHIR 9.0.1**: FHIR R5 structures and client (requires Jackson 2.21, which the `pom.xml` enforces over the older version pinned by the Kogito BOM)
+- **springdoc-openapi 2.8**: OpenAPI documentation and Swagger UI (`/swagger-ui/index.html`)
 - **JUnit Jupiter**: Testing framework
 - **Jackson**: JSON serialization
 - **SLF4J/Logback**: Logging
@@ -448,10 +462,8 @@ The service implements clinical guidelines for neuropathic pain assessment:
 
 ## ⚠️ Known Limitations
 
-- Kogito 999-SNAPSHOT is a development version and may have stability issues
-- DMN 1.3 features are not fully supported (must use DMN 1.2)
-- `.scesim` test scenario files are not executable in Kogito 999-SNAPSHOT
-- HAPI FHIR client is only included in test scope (not available at runtime)
+- `.scesim` test scenario files are not executable (Kogito 10.2.0 fails to parse `test.scesim`)
+- Tests that fetch data from the public HAPI FHIR test server fail if those resources have been purged from it (see [FHIR Test Data](#-fhir-test-data))
 
 ## 📚 References
 

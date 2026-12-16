@@ -5,7 +5,7 @@ import java.util.Map;
 import us.dit.muit.hsa.neurologicalassessment.entities.DN4;
 
 public class FhirTestUtils {
-    public static final String DN4_CANONICAL_URL = "http://example.org/Questionnaire/neuropathic-pain-dn4";
+    public static final String DN4_CANONICAL_URL = "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4";
 
     public static Map<String, Object> createQuestionnaireResponse(DN4 dn4) {
         return Map.of(

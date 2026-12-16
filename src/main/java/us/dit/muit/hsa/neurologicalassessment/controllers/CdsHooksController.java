@@ -33,6 +33,7 @@ import us.dit.muit.hsa.neurologicalassessment.entities.DN4;
 import us.dit.muit.hsa.neurologicalassessment.entities.Link;
 import us.dit.muit.hsa.neurologicalassessment.entities.NeuropathicAdvice;
 import us.dit.muit.hsa.neurologicalassessment.entities.Source;
+import us.dit.muit.hsa.neurologicalassessment.services.Dn42QuestionnnaireResponse;
 import us.dit.muit.hsa.neurologicalassessment.services.QuestionnaireResponse2Dn4;
 
 @RestController
@@ -41,6 +42,8 @@ public class CdsHooksController {
 
     private static final Logger log = LoggerFactory.getLogger(CdsHooksController.class);
     private final ObjectMapper objectMapper = new ObjectMapper();
+    // Canonical URL of the DN4 Questionnaire (resources/DN4TransactionBundle.json creates it on the HAPI FHIR test server)
+    private static final String DN4_QUESTIONNAIRE_URL = Dn42QuestionnnaireResponse.CANONICAL_URL;
 
     @org.springframework.beans.factory.annotation.Autowired
     Application application; // Inyectamos la aplicación Kogito
@@ -63,7 +66,7 @@ public class CdsHooksController {
                                         "patientData", "Patient/{{context.patientId}}",
                                         // 2. The QuestionnaireResponse with the DN4 answers
                                         // Search for a QuestionnaireResponse where: Patient is the context patient + Contains answers to the Questionnaire of interest (URL of the DN4 Questionnaire) + is the latest one                                        
-                                        "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=http://hapi.fhir.org/baseR5/Questionnaire/814324&status=completed&_sort=-authored&_count=1"
+                                        "responseDN4", "QuestionnaireResponse?subject={{context.patientId}}&questionnaire=" + DN4_QUESTIONNAIRE_URL + "&status=completed&_sort=-authored&_count=1"
                                 )
                         )
                 )
@@ -289,8 +292,8 @@ public class CdsHooksController {
                         String questionnaireRef = qr.getQuestionnaire();
                         log.debug("Found QuestionnaireResponse with questionnaire: " + questionnaireRef);
 
-                        // Verificar si el questionnaire contiene el ID que buscamos
-                        if (questionnaireRef != null && questionnaireRef.contains("814324")) {
+                        // Verificar si responde al questionnaire DN4 (el canónico puede llevar versión: url|version)
+                        if (questionnaireRef != null && questionnaireRef.split("\\|")[0].equals(DN4_QUESTIONNAIRE_URL)) {
                             dn4Response = qr;
                             log.debug("Found matching DN4 QuestionnaireResponse from FHIR Server");
                             break;
@@ -299,7 +302,7 @@ public class CdsHooksController {
                 }
 
                 if (dn4Response == null) {
-                    log.warn("No QuestionnaireResponse found with questionnaire ID 814324 for patient: " + patientId);
+                    log.warn("No QuestionnaireResponse found for questionnaire " + DN4_QUESTIONNAIRE_URL + " for patient: " + patientId);
                 }
             } catch (Exception e) {
                 log.error("Failed to fetch QuestionnaireResponse from FHIR Server: " + e.getMessage());

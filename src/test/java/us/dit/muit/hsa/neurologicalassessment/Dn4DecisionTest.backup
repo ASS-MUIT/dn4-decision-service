@@ -1,4 +1,4 @@
-package us.dit.hsa.kogito.dn4ds;
+package us.dit.muit.hsa.neurologicalassessment;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;

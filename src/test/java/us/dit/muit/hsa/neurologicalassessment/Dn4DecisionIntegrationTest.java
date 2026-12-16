@@ -1,4 +1,4 @@
-package us.dit.hsa.kogito.dn4ds;
+package us.dit.muit.hsa.neurologicalassessment;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

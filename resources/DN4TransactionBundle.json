@@ -1,0 +1,590 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "http://hapi.fhir.org/baseR5/Patient/dn4-test-patient",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "dn4-test-patient",
+        "active": true,
+        "name": [
+          {
+            "use": "official",
+            "family": "Test",
+            "given": [
+              "DN4"
+            ]
+          }
+        ],
+        "birthDate": "1974-12-25"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/dn4-test-patient"
+      }
+    },
+    {
+      "fullUrl": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
+      "resource": {
+        "resourceType": "Questionnaire",
+        "id": "neuropathic-pain-dn4",
+        "url": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
+        "version": "1.0.0",
+        "name": "NeuropathicPainDN4",
+        "title": "DN4 Questionnaire for Neuropathic Pain",
+        "status": "active",
+        "date": "2023-11-20",
+        "publisher": "Your Clinical Decision Support Project",
+        "description": "DN4 (Douleur Neuropathique 4) questionnaire for the assessment of neuropathic pain.",
+        "code": [
+          {
+            "system": "http://loinc.org",
+            "code": "96832-1",
+            "display": "Douleur Neuropathique 4 [DN4]"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/translation",
+            "extension": [
+              {
+                "url": "lang",
+                "valueCode": "es"
+              },
+              {
+                "url": "content",
+                "valueString": "Cuestionario DN4 para Dolor Neuropático"
+              }
+            ]
+          }
+        ],
+        "item": [
+          {
+            "linkId": "1",
+            "text": "Section 1: Pain Symptoms",
+            "type": "group",
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "es"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Sección 1: Síntomas del Dolor"
+                  }
+                ]
+              }
+            ],
+            "item": [
+              {
+                "linkId": "1.1",
+                "text": "Does the pain have one or more of the following characteristics?",
+                "type": "group",
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                    "extension": [
+                      {
+                        "url": "lang",
+                        "valueCode": "es"
+                      },
+                      {
+                        "url": "content",
+                        "valueString": "¿El dolor tiene una o varias de las siguientes características?"
+                      }
+                    ]
+                  }
+                ],
+                "item": [
+                  {
+                    "linkId": "1.1.1",
+                    "text": "Burning pain?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Dolor urente (quemazón)?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "36349006",
+                        "display": "Burning pain (finding)"
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.1.2",
+                    "text": "Painful cold sensation?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Sensación de frío doloroso?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "723300005",
+                        "display": "Freezing pain (finding)"
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.1.3",
+                    "text": "Electric shocks?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Descargas eléctricas?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "723316007",
+                        "display": "Electric shock sensation (finding)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "1.2",
+                "text": "Is the pain in the same area accompanied by one or more of the following sensations?",
+                "type": "group",
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                    "extension": [
+                      {
+                        "url": "lang",
+                        "valueCode": "es"
+                      },
+                      {
+                        "url": "content",
+                        "valueString": "¿Se acompaña el dolor en la misma zona de una o varias de las siguientes sensaciones?"
+                      }
+                    ]
+                  }
+                ],
+                "item": [
+                  {
+                    "linkId": "1.2.1",
+                    "text": "Tingling?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Hormigueo?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "786837007",
+                        "display": "Tingling sensation (finding)"
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2.2",
+                    "text": "Pins and needles?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Calambres / Pinchazos?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "62507009",
+                        "display": "Pins and needles (finding)"
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2.3",
+                    "text": "Numbness?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Entumecimiento (adormecimiento)?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "44077006",
+                        "display": "Numbness (finding)"
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2.4",
+                    "text": "Itching?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Picor?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "418290006",
+                        "display": "Itching (finding)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "2",
+            "text": "Section 2: Physical Examination (Paresis or Paresthesia)",
+            "type": "group",
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                "extension": [
+                  {
+                    "url": "lang",
+                    "valueCode": "es"
+                  },
+                  {
+                    "url": "content",
+                    "valueString": "Sección 2: Examen Físico (Paresia o Parestesia)"
+                  }
+                ]
+              }
+            ],
+            "item": [
+              {
+                "linkId": "2.1",
+                "text": "In the painful area, the examination reveals?",
+                "type": "group",
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                    "extension": [
+                      {
+                        "url": "lang",
+                        "valueCode": "es"
+                      },
+                      {
+                        "url": "content",
+                        "valueString": "En la zona dolorosa, ¿el examen revela?"
+                      }
+                    ]
+                  }
+                ],
+                "item": [
+                  {
+                    "linkId": "2.1.1",
+                    "text": "Touch hypoesthesia?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Hipoestesia al tacto?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "37651007",
+                        "display": "Tactile anesthesia (finding)"
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "2.1.2",
+                    "text": "Prick hypoesthesia?",
+                    "type": "boolean",
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [
+                          {
+                            "url": "lang",
+                            "valueCode": "es"
+                          },
+                          {
+                            "url": "content",
+                            "valueString": "¿Hipoestesia al pinchazo?"
+                          }
+                        ]
+                      }
+                    ],
+                    "code": [
+                      {
+                        "system": "http://snomed.info/sct",
+                        "code": "299927006",
+                        "display": "Absent pin prick discrimination (finding)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "2.2",
+                "text": "Presence of allodynia (pain provoked by brushing)?",
+                "type": "boolean",
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                    "extension": [
+                      {
+                        "url": "lang",
+                        "valueCode": "es"
+                      },
+                      {
+                        "url": "content",
+                        "valueString": "¿Presencia de alodinia (dolor provocado por cepillado)?"
+                      }
+                    ]
+                  }
+                ],
+                "code": [
+                  {
+                    "system": "http://snomed.info/sct",
+                    "code": "247404004",
+                    "display": "Allodynia (finding)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Questionnaire/neuropathic-pain-dn4"
+      }
+    },
+    {
+      "fullUrl": "http://hapi.fhir.org/baseR5/QuestionnaireResponse/response-example-score-7",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "id": "response-example-score-7",
+        "status": "completed",
+        "subject": {
+          "reference": "Patient/dn4-test-patient"
+        },
+        "questionnaire": "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4",
+        "authored": "2023-11-28T10:00:00Z",
+        "item": [
+          {
+            "linkId": "1",
+            "text": "Section 1: Pain Symptoms",
+            "item": [
+              {
+                "linkId": "1.1",
+                "text": "Characteristics",
+                "item": [
+                  {
+                    "linkId": "1.1.1",
+                    "text": "Burning pain?",
+                    "answer": [
+                      {
+                        "valueBoolean": true
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.1.2",
+                    "text": "Painful cold?",
+                    "answer": [
+                      {
+                        "valueBoolean": false
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.1.3",
+                    "text": "Electric shocks?",
+                    "answer": [
+                      {
+                        "valueBoolean": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "1.2",
+                "text": "Sensations",
+                "item": [
+                  {
+                    "linkId": "1.2.1",
+                    "text": "Tingling?",
+                    "answer": [
+                      {
+                        "valueBoolean": true
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2.2",
+                    "text": "Pins and needles?",
+                    "answer": [
+                      {
+                        "valueBoolean": true
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2.3",
+                    "text": "Numbness?",
+                    "answer": [
+                      {
+                        "valueBoolean": true
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "1.2.4",
+                    "text": "Itching?",
+                    "answer": [
+                      {
+                        "valueBoolean": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "linkId": "2",
+            "text": "Section 2: Physical Examination",
+            "item": [
+              {
+                "linkId": "2.1",
+                "text": "Examination",
+                "item": [
+                  {
+                    "linkId": "2.1.1",
+                    "text": "Touch hypoesthesia?",
+                    "answer": [
+                      {
+                        "valueBoolean": true
+                      }
+                    ]
+                  },
+                  {
+                    "linkId": "2.1.2",
+                    "text": "Prick hypoesthesia?",
+                    "answer": [
+                      {
+                        "valueBoolean": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "linkId": "2.2",
+                "text": "Allodynia?",
+                "answer": [
+                  {
+                    "valueBoolean": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "QuestionnaireResponse/response-example-score-7"
+      }
+    }
+  ]
+}

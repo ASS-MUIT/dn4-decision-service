@@ -34,7 +34,7 @@ public class Dn42QuestionnnaireResponseTest {
         QuestionnaireResponse qr = Dn42QuestionnnaireResponse.toHapi(patientId, dn4);
 
         assertEquals("Questionnaire URL should match canonical URL",
-                "http://example.org/Questionnaire/neuropathic-pain-dn4", qr.getQuestionnaire());
+                "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4", qr.getQuestionnaire());
     }
 
     @Test

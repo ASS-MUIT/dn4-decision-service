@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class QuestionnaireResponseFactory {
 
-    public static final String CANONICAL_URL = "http://example.org/Questionnaire/neuropathic-pain-dn4";
+    public static final String CANONICAL_URL = "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4";
 
     /**
      * Convierte tu POJO DN4 en un Mapa que simula un QuestionnaireResponse FHIR

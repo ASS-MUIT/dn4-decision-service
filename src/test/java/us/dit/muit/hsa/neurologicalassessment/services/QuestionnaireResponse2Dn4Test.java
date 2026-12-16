@@ -23,10 +23,12 @@ class QuestionnaireResponse2Dn4Test {
 
     @BeforeEach
     void setUp() {
-        //Questionnaire/814324 is available in hapi fhir public test server
-        // http://hapi.fhir.org/baseR5/Questionnaire/814324
+        //Questionnaire/neuropathic-pain-dn4 is available in hapi fhir public test server
+        // http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4
         //y la correspondiente QuestionnaireResponse
-        // http://hapi.fhir.org/baseR5/QuestionnaireResponse/824566
+        // http://hapi.fhir.org/baseR5/QuestionnaireResponse/response-example-score-7
+        //Si el servidor ha sido purgado, se pueden volver a crear enviando el bundle de transacción
+        // resources/DN4TransactionBundle.json (ver README)
 
         // Crear el contexto FHIR R5 y el cliente
         FhirContext ctx = FhirContext.forR5();
@@ -36,13 +38,13 @@ class QuestionnaireResponse2Dn4Test {
         questionnaireResponse = client
                 .read()
                 .resource(QuestionnaireResponse.class)
-                .withId("824566")
+                .withId("response-example-score-7")
                 .execute();
     }
 
     @Test
     void testFromHapiPreloadedResponse() {
-        //Expected values based on the preloaded QuestionnaireResponse 824566 in the HAPI FHIR server (Version R5  )
+        //Expected values based on the preloaded QuestionnaireResponse response-example-score-7 in the HAPI FHIR server (Version R5  )
         DN4 dn4 = QuestionnaireResponse2Dn4.fromHapi(questionnaireResponse);
 
         assertNotNull(dn4);

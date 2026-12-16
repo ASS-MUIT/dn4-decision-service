@@ -7,7 +7,7 @@ import java.util.Date;
 
 public class Dn42QuestionnnaireResponse {
 
-    private static final String CANONICAL_URL = "http://example.org/Questionnaire/neuropathic-pain-dn4";
+    public static final String CANONICAL_URL = "http://hapi.fhir.org/baseR5/Questionnaire/neuropathic-pain-dn4";
 
     public static QuestionnaireResponse toHapi(String patientId, DN4 dn4) {
         QuestionnaireResponse qr = new QuestionnaireResponse();
